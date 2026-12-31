@@ -1,6 +1,6 @@
-## Endpoints and Permissions
+# Endpoints and Permissions
 
-# SYSTEM GENERALS
+## SYSTEM GENERALS
 
 POST /signup - ANYONE
 POST /signin - ANYONE
@@ -8,7 +8,7 @@ PATCH /users/:user_id/password - OWNER
 POST /reset-password - ANYONE
 DELETE /users/:user_id - OWNER | ADMIN
 
-# SELLER
+## SELLER
 
 POST /properties - SELLERS
 PATCH /properties/:property_id - OWNER ONLY
@@ -20,14 +20,14 @@ PATCH /properties/:property_id/status - OWNER ONLY
 GET /properties/:property_id/enquiries - OWNER ONLY
 POST /properties/:property_id/enquiries/:enquiry_id/replies - OWNER ONLY
 
-# BUYER
+## BUYER
 
 GET /properties - ANYONE
 GET /properties/:property_id - ANYONE
 POST /properties/:property_id/enquiries - BUYERS
 GET /users/:user_id/notifications - OWNER ONLY
 
-# FEATURES
+## FEATURES
 
 User permissions
 Deactivate user
@@ -37,22 +37,22 @@ Caching
 Pagination
 Rate Limiting
 
-# Favourite endpints
+## Favourite endpints
 
 POST /users/:user_id/favourites/:property_id - BUYERS + OWNER
 DELETE /users/:user_id/favourites/:property_id - OWNER ONLY
 GET /users/:user_id/favourites - OWNER ONLY
 GET /users/:user_id/favourites/:property_id - OWNER ONLY
 
-# LATER
+## LATER
 
 User chat panel + AI chatbot with user chat history
 
-# NOTE
+## NOTE
 
 When someone enters an email that isn't registered, reply "If that email exists, we've sent a link"
 
-# Contract
+## Contract
 
 > Example of three endpoints request and response JSON.
 

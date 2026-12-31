@@ -33,58 +33,9 @@ Detailed project requirements, design decisions and technical specifications are
 | [Test Plan](docs/test-plan.md)             | Testing scenarios, expected outcomes and acceptance criteria.          |
 | [Wireframes](docs/wireframes/)             | Application wireframes and outstanding design decisions.               |
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone <repository-url>
-cd propertyhub
-```
-
-Install the backend dependencies:
-
-```bash
-cd backend
-npm install
-```
-
-Install the frontend dependencies:
-
-```bash
-cd ../frontend
-npm install
-```
-
-### Running the Application
-
-Start the backend:
-
-```bash
-cd backend
-npm run dev
-```
-
-Start the frontend in a separate terminal:
-
-```bash
-cd frontend
-npm run dev
-```
-
-_Note: The commands above assume the respective projects use npm and provide a `dev` script in their `package.json` files._
-
 ## Project Status
 
-PropertyHub is under development. Features, documentation and implementation will evolve as the project progresses.
+Design phase: docs complete, implementation not started.
 
 ## Contributing
 
