@@ -24,10 +24,6 @@ POST /properties/:property_id/enquiries/:enquiry_id/replies - OWNER ONLY
 
 GET /properties - ANYONE
 GET /properties/:property_id - ANYONE
-POST /users/:user_id/favourites/:property_id - BUYERS + OWNER
-DELETE /users/:user_id/favourites/:property_id - OWNER ONLY
-GET /users/:user_id/favourites - OWNER ONLY
-GET /users/:user_id/favourites/:property_id - OWNER ONLY
 POST /properties/:property_id/enquiries - BUYERS
 GET /users/:user_id/notifications - OWNER ONLY
 
@@ -36,10 +32,17 @@ GET /users/:user_id/notifications - OWNER ONLY
 User permissions
 Deactivate user
 User verification
-Notification
+Favourite
 Caching
 Pagination
 Rate Limiting
+
+# Favourite endpints
+
+POST /users/:user_id/favourites/:property_id - BUYERS + OWNER
+DELETE /users/:user_id/favourites/:property_id - OWNER ONLY
+GET /users/:user_id/favourites - OWNER ONLY
+GET /users/:user_id/favourites/:property_id - OWNER ONLY
 
 # LATER
 
