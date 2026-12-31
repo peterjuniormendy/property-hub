@@ -5,7 +5,8 @@
 | Criterion                                | Unit / Integration | Why                                                       | Endpoint     |
 | ---------------------------------------- | ------------------ | --------------------------------------------------------- | ------------ |
 | user create an account with valid email. | integration        | this action requires database access                      | POST /signup |
-| Email must be unique.                    | integration        | this action requires database access for email uniqueness | POST /signup |
+| Email must be unique                     | integration        | this action requires database access for email uniqueness | POST /signup |
+| Email must be valid                      | Unit               | data in, answer out                                       | POST /signup |
 
 ## Story: signin
 
@@ -94,7 +95,3 @@
 | ------------------------------------------------------------ | ------------------ | ------------------------------------------ | ----------------------------------------------------------- |
 | Buyer can only get notified on a property they enquiry about | Integration        | Action requires signin and database access | GET /properties/:property_id/enquiries/:enquiry_id/replies  |
 | Buyer must be signin to their account                        | Integration        | Action requires signin                     | POST /properties/:property_id/enquiries/:enquiry_id/replies |
-
-# NOTE
-
-Signup, "valid email": checking that an email looks valid (has an @, a domain and so on) is data in, answer out. Only "is it already taken?" needs the database. That row is really Unit, and your new uniqueness row is the integration test.
