@@ -10,14 +10,14 @@
 
 ## Story: signin
 
-| Criterion                           | Unit / Integration | Why                                                         | Endpoint                      |
-| ----------------------------------- | ------------------ | ----------------------------------------------------------- | ----------------------------- |
-| User signin with email and password | Integration        | Action requires database access                             | POST /signin                  |
-| Change signed in user password      | Integration        | Action requires signin and database action                  | POST /users/:user_id/password |
-| Reset user password                 | Integration        | Action requires to send reset link                          | POST /reset-password          |
-| Reset password                      | Integration        | Action requires to validate reset link                      | POST /reset-password          |
-| Resert password: unregistered email | integration        | this action requires database access for email verification | POST /reset-password          |
-| Delete user account                 | Integration        | Action requires signin and database action                  | DELETE /users/:user_id        |
+| Criterion                           | Unit / Integration | Why                                                                       | Endpoint                       |
+| ----------------------------------- | ------------------ | ------------------------------------------------------------------------- | ------------------------------ |
+| User signin with email and password | Integration        | Action requires database access                                           | POST /signin                   |
+| Change signed in user password      | Integration        | Action requires signin and database action                                | PATCH /users/:user_id/password |
+| Reset user password                 | Integration        | Action requires to send reset link                                        | POST /reset-password           |
+| Reset password                      | Integration        | Action requires to validate reset link                                    | POST /reset-password           |
+| Resert password: unregistered email | integration        | the response must be identical, so no one can find out who has an account | POST /reset-password           |
+| Delete user account                 | Integration        | Action requires signin and database action                                | DELETE /users/:user_id         |
 
 ## Story: add a property
 

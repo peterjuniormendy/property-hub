@@ -105,7 +105,7 @@ When a user requests account deletion, the application should set deleted_at ins
 Soft-deleted users should no longer be able to authenticate or perform normal account activities.
 Their existing property, enquiry, reply and notification records remain associated with their account unless separate retention or deletion rules apply.
 Soft deletion preserves historical relationships and prevents accidental loss of related records.
-When a user(seller) is deleted, their listed properties will be unlisted.
+When a user(seller) is deleted, their listed properties will be delisted.
 
 Delete Rule: Soft Delete
 
