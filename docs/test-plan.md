@@ -2,11 +2,12 @@
 
 ## Story: signup
 
-| Criterion                                | Unit / Integration | Why                                                       | Endpoint     |
-| ---------------------------------------- | ------------------ | --------------------------------------------------------- | ------------ |
-| user create an account with valid email. | integration        | this action requires database access                      | POST /signup |
-| Email must be unique                     | integration        | this action requires database access for email uniqueness | POST /signup |
-| Email must be valid                      | Unit               | data in, answer out                                       | POST /signup |
+| Criterion                                | Unit / Integration | Why                                                         | Endpoint     |
+| ---------------------------------------- | ------------------ | ----------------------------------------------------------- | ------------ |
+| user create an account with valid email. | integration        | this action requires database access                        | POST /signup |
+| Email must be unique                     | integration        | this action requires database access for email uniqueness   | POST /signup |
+| Email must be valid                      | Unit               | data in, answer out                                         | POST /signup |
+| Email must be unregistered               | integration        | this action requires database access for email verification | POST /signup |
 
 ## Story: signin
 
