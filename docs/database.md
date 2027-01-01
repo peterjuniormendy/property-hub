@@ -26,7 +26,6 @@ A property can have multiple images.
 Each property image must belong to one property.
 The property_images.property_id field references properties.property_id.
 Each image record stores the URL pointing to the property's image.
-A property can have no images or multiple images.
 Relationship: One property can have many images, but each image belongs to one property.
 
 Delete Rule: Cascade
@@ -66,7 +65,7 @@ Each reply must belong to one enquiry.
 Each reply must be associated with the user who submitted it.
 The replies.enquiry_id field references enquiries.enquiry_id.
 The replies.user_id field references users.user_id.
-The property owner or an authorised user should be able to respond to an enquiry.
+The property owner should be able to respond to an enquiry.
 The original enquirer should be able to view replies to their enquiry.
 Replies should maintain a record of the conversation associated with an enquiry.
 
@@ -84,7 +83,6 @@ Reason: This prevents replies from existing without their original enquiry.
 
 A user can receive multiple notifications.
 Each notification must belong to one user.
-A notification can optionally reference a property.
 The notifications.user_id field identifies the notification recipient.
 The notifications.property_id field identifies the related property, where applicable.
 Notifications can relate to property enquiries, replies or other relevant property activities.
@@ -93,7 +91,7 @@ Relationship: One user can have many notifications, but each notification belong
 
 Delete Rule: Set Null
 
-When a property is permanently deleted, the notifications.property_id field must be set to NULL for notifications associated with that property.
+When a property is deleted, the the enquirer most be notified
 
 Reason: The notification itself remains in the database because it belongs to the user, and its history may still be useful.
 
@@ -107,6 +105,7 @@ When a user requests account deletion, the application should set deleted_at ins
 Soft-deleted users should no longer be able to authenticate or perform normal account activities.
 Their existing property, enquiry, reply and notification records remain associated with their account unless separate retention or deletion rules apply.
 Soft deletion preserves historical relationships and prevents accidental loss of related records.
+When a user(seller) is deleted, their listed properties will be unlisted.
 
 Delete Rule: Soft Delete
 
@@ -126,7 +125,7 @@ A user's role must be one of the defined values: admin, buyer or seller.
 ### Properties
 
 Every property must have an owner.
-Every property must have a name, location and price according to the application's validation rules.
+Property price is not required. If price is given, it must be a non-negative number.
 The number of bedrooms is required.
 The number of bedrooms cannot be negative.
 Property status must be either active or sold.
@@ -135,7 +134,6 @@ The sold_at field should be populated when a property is marked as sold and rema
 ### Property Images
 
 Every image must reference an existing property.
-Image URLs must be valid and point to accessible image resources.
 
 ### Enquiries
 
